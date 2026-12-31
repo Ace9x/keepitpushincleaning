@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8faff">
+<title>Admin · Keep It Pushin</title>
+<link rel="icon" href="../brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch.png">
+<link rel="preload" href="../assets/fonts/plus-jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../brand/logo-horizontal-header.webp" as="image">
+<link rel="stylesheet" href="../css/fonts-editorial.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <div id="boot" class="boot">
+    <img src="../brand/logo-horizontal-header.webp" width="640" height="129" alt="Keep It Pushin Cleaning Services LLC">
+    <p>Checking sign-in…</p>
+  </div>
+
+  <section id="login" class="login" hidden>
+    <div class="loginCard">
+      <img src="../brand/logo-horizontal-header.webp" width="640" height="129" alt="Keep It Pushin Cleaning Services LLC">
+      <p class="kicker">Private admin</p>
+      <h1>Sign in to run the books.</h1>
+      <p>Only Andrea-Paige can open this page. Send the sign-in email, then enter the 6-digit code. The code works even if the email link opens the wrong page.</p>
+      <form id="login-form">
+        <label>Email
+          <input id="login-email" name="email" type="email" autocomplete="username" value="KeepItPushinCleaningServices@gmail.com" required>
+        </label>
+        <button type="submit">Send sign-in email</button>
+      </form>
+      <form id="code-form">
+        <label>6-digit code
+          <input id="login-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456">
+        </label>
+        <button type="submit">Sign in with code</button>
+      </form>
+      <p id="login-note" class="note" role="status"></p>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <header class="top">
+      <div class="brandLockup">
+        <img src="../brand/logo-horizontal-header.webp" width="640" height="129" alt="Keep It Pushin Cleaning Services LLC">
+        <div>
+          <p class="kicker">Private admin</p>
+          <h1 id="view-title">Dashboard</h1>
+        </div>
+      </div>
+      <div class="topActions">
+        <button type="button" id="help-btn" class="ghost helpBtn" aria-haspopup="dialog" aria-controls="help-panel">Help</button>
+        <button type="button" id="sign-out" class="ghost">Sign out</button>
+      </div>
+    </header>
+    <main id="view"></main>
+    <nav class="tabs" aria-label="Admin">
+      <button type="button" data-view="dashboard" aria-current="page">Dashboard</button>
+      <button type="button" data-view="bookings">Bookings</button>
+      <button type="button" data-view="records">Records</button>
+      <button type="button" data-view="clients">Clients</button>
+    </nav>
+  </div>
+
+  <div id="tour" class="tour" hidden>
+    <div class="tourSpot" id="tour-spot" hidden></div>
+    <div class="tourCard" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-body">
+      <p class="tourKicker" id="tour-progress">Step 1 of 7</p>
+      <h2 id="tour-title">Dashboard</h2>
+      <p id="tour-body"></p>
+      <div class="tourDots" id="tour-dots" aria-hidden="true"></div>
+      <div class="tourActions">
+        <button type="button" class="ghost" id="tour-back">Back</button>
+        <button type="button" class="ghost" id="tour-skip">Skip</button>
+        <button type="button" id="tour-next">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-panel" class="helpPanel" hidden>
+    <div class="helpCard" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="helpHead">
+        <div>
+          <p class="kicker">Admin help</p>
+          <h2 id="help-title">How do I…?</h2>
+        </div>
+        <button type="button" class="ghost" id="help-close">Close</button>
+      </div>
+      <div class="helpList">
+        <details>
+          <summary>How does a booking arrive?</summary>
+          <p>A client sends a request from the website with their name, phone, address, rooms, and photos. It shows up on Dashboard and in Bookings. Open it from either place.</p>
+        </details>
+        <details>
+          <summary>How do I set the final price and travel fee?</summary>
+          <p>Open the booking, look at the room photos, then enter a price for each room and the travel fee for that job. Tap Save evaluation. The online estimate is only a starting point.</p>
+        </details>
+        <details>
+          <summary>How do I mark the deposit or balance paid?</summary>
+          <p>Open the booking and use Record a payment. Choose Deposit, Location fee, or Balance, pick how they paid, enter the amount and date, then save. The status updates after the payment is recorded.</p>
+        </details>
+        <details>
+          <summary>How do I print a receipt?</summary>
+          <p>Saving a payment makes a receipt. For a final invoice, open the booking and tap Final invoice. Open the receipt or invoice, then tap Print or save PDF.</p>
+        </details>
+        <details>
+          <summary>How do I export a month?</summary>
+          <p>Open Records. Each year is grouped by month. Tap Export next to the month you want, or export the whole year. The file is a CSV you can open in a spreadsheet.</p>
+        </details>
+        <details>
+          <summary>Where do I find a client?</summary>
+          <p>Open Clients. Each person is listed with their phone number and how many bookings they have. Tap a name to see their visits.</p>
+        </details>
+      </div>
+      <button type="button" id="help-tour">Show me around</button>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" id="lightbox-close">Close</button>
+    <figure>
+      <img id="lightbox-image" alt="Room photo">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <article id="print-sheet" class="printSheet" hidden></article>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+  <script src="../js/booking-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
