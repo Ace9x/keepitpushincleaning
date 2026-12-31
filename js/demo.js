@@ -3,8 +3,8 @@
     businessName: "Keep It Pushin Cleaning Services LLC",
     ownerName: "Andrea-Paige Lewis",
     email: "KeepItPushinCleaningServices@gmail.com",
-    smsPhone: "+13476146606",
-    smsPhoneDisplay: "(347) 614-6606",
+    smsPhone: "+19179958329",
+    smsPhoneDisplay: "(917) 995-8329",
     venmoHandle: "@KeepItPushinCleaning",
     venmoUrl: "https://venmo.com/u/KeepItPushinCleaning",
     depositAmount: 40,
@@ -514,12 +514,13 @@
     const bookingId = crypto.randomUUID();
     details.bookingId = bookingId;
     const fallback =
-      "Please text the room photos to (347) 614-6606 with your booking summary. Your booking request can still be sent.";
+      "Please text the room photos to (917) 995-8329 with your booking summary. Your booking request can still be sent.";
     if (!photosRequired()) {
       details.photoNote = "Photos can be added on the booking page or texted with this summary.";
       details.uploadOk = false;
       return details;
     }
+
     const client = getClient();
     if (!client) {
       details.photoNote = fallback;
@@ -547,19 +548,24 @@
         status: "new",
       });
       if (inserted.error) throw inserted.error;
-      for (const slot of details.roomSlots) {
-        const list = photos[slot.key] || [];
-        for (let index = 0; index < list.length; index += 1) {
-          const path = `${bookingId}/${slot.key}/photo-${index + 1}.jpg`;
-          const uploaded = await client.storage.from("room-photos").upload(path, list[index].blob, {
-            contentType: "image/jpeg",
-            upsert: false,
-          });
-          if (uploaded.error) throw uploaded.error;
+      if (photosRequired()) {
+        for (const slot of details.roomSlots) {
+          const list = photos[slot.key] || [];
+          for (let index = 0; index < list.length; index += 1) {
+            const path = `${bookingId}/${slot.key}/photo-${index + 1}.jpg`;
+            const uploaded = await client.storage.from("room-photos").upload(path, list[index].blob, {
+              contentType: "image/jpeg",
+              upsert: false,
+            });
+            if (uploaded.error) throw uploaded.error;
+          }
         }
+        details.photoNote = "Room photos were uploaded with this request.";
+        details.uploadOk = true;
+      } else {
+        details.photoNote = "Photos can be added on the booking page or texted with this summary.";
+        details.uploadOk = false;
       }
-      details.photoNote = "Room photos were uploaded with this request.";
-      details.uploadOk = true;
       return details;
     } catch (error) {
       details.photoNote = fallback;
@@ -608,7 +614,7 @@
     if (photoStatus) {
       photoStatus.hidden = !details.fallback;
       photoStatus.textContent = details.fallback
-        ? "Please text the room photos to (347) 614-6606 with your booking summary."
+        ? "Please text the room photos to (917) 995-8329 with your booking summary."
         : "";
     }
     const mail = document.getElementById("confirm-email");
@@ -619,6 +625,25 @@
     if (form) form.hidden = true;
     if (signin) signin.hidden = true;
     if (done) done.hidden = false;
+    revealConfirmation();
+  }
+
+  function revealConfirmation() {
+    const heading = document.getElementById("demo-done-title") || (done && done.querySelector("h2"));
+    const scrollToHeading = () => {
+      if (dialog) dialog.scrollTop = 0;
+      window.scrollTo(0, 0);
+      if (heading) heading.scrollIntoView({ block: "start", inline: "nearest" });
+      if (dialog) dialog.scrollTop = 0;
+    };
+    scrollToHeading();
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+    window.requestAnimationFrame(scrollToHeading);
+    window.setTimeout(scrollToHeading, 0);
+    window.setTimeout(scrollToHeading, 50);
   }
 
   document.addEventListener("click", (event) => {
